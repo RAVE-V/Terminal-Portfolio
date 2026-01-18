@@ -1,0 +1,139 @@
+:root {
+  /* Terminal Light Theme (matching reference) */
+  --term-bg: #f5f5f5;
+  --term-text: #000000;
+  --term-dim: #666666;
+  --term-blue: #5e5eff;
+  --term-pink: #ff5e5e;
+  --term-green: #00aa00;
+  --term-bar-bg: rgba(100, 150, 255, 0.15);
+  --term-border: rgba(100, 150, 255, 0.3);
+
+  /* GUI Theme */
+  --gui-bg: #111111;
+  --gui-card-bg: rgba(255, 255, 255, 0.05);
+  --gui-border: rgba(255, 255, 255, 0.1);
+  --gui-text: #ffffff;
+  --gui-text-dim: #888888;
+  --gui-accent: #00ff88;
+
+  /* Shared */
+  --font-mono: 'Courier Prime', 'Courier New', 'Fira Code', monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--gui-bg);
+  color: var(--gui-text);
+  transition: background-color 0.3s ease;
+}
+
+body.terminal-mode {
+  background-color: var(--term-bg);
+  font-family: var(--font-mono);
+  color: var(--term-text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Utilities */
+.glass {
+  background: var(--gui-card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gui-border);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GUI Mode Smooth Scrolling */
+body.gui-mode {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Scroll Reveal Animation */
+@keyframes scrollReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: scrollReveal 0.8s ease-out;
+}
+
+/* Section Spacing */
+.section-padding {
+  padding: 8rem 1.5rem;
+}
+
+
+@media (max-width: 768px) {
+  .mobile-hide {
+    display: none !important;
+  }
+
+  .section-padding {
+    padding: 4rem 1rem;
+  }
+}
+
+/* Responsive ASCII Art - Hide full name on small mobile */
+@media (max-width: 900px) {
+  .ascii-full-name {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-ascii {
+    display: none !important;
+  }
+}
