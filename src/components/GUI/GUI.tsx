@@ -17,9 +17,39 @@ const GUI: React.FC = () => {
     }, []);
 
     // Calculate years of experience
-    const startYear = 2019;
-    const currentYear = new Date().getFullYear();
-    const yearsOfExperience = currentYear - startYear;
+    // Calculate years of experience dynamically
+    // Calculate years of experience dynamically
+    const calculateTotalExperience = () => {
+        let totalMonths = 0;
+
+        content.experience.forEach(exp => {
+            const [startStr, endStr] = exp.period.split(' – '); // Note: splits on en-dash if present, or check for hyphen
+            if (!startStr) return;
+
+            const parseDate = (dateStr: string) => {
+                const [month, year] = dateStr.split(' ');
+                return new Date(`${month} 1, ${year}`);
+            };
+
+            const startDate = parseDate(startStr);
+            const endDate = endStr.toLowerCase() === 'present'
+                ? new Date()
+                : parseDate(endStr);
+
+            // Calculate months difference
+            const months = (endDate.getFullYear() - startDate.getFullYear()) * 12 +
+                (endDate.getMonth() - startDate.getMonth());
+
+            totalMonths += Math.max(0, months);
+        });
+
+        return (totalMonths / 12).toFixed(1);
+    };
+
+    const yearsOfExperience = calculateTotalExperience();
+
+    // Calculate unique companies
+    const uniqueCompanies = new Set(content.experience.map(e => e.company)).size;
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: '#000', color: 'white', fontFamily: 'Inter, system-ui, sans-serif' }}>
@@ -67,21 +97,19 @@ const GUI: React.FC = () => {
                             filter: 'blur(60px)',
                         }}></div>
 
-                        {/* Profile Image Placeholder */}
+                        {/* Profile Image */}
                         <div style={{ position: 'relative', marginBottom: '24px' }}>
-                            <div style={{
-                                width: '96px',
-                                height: '96px',
-                                borderRadius: '16px',
-                                background: 'linear-gradient(135deg, #FF4F00 0%, #FF6F00 100%)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                fontSize: '32px',
-                                fontWeight: 'bold',
-                            }}>
-                                {content.profile.name.split(' ').map(n => n[0]).join('')}
-                            </div>
+                            <img
+                                src="/profile.jpg"
+                                alt={content.profile.name}
+                                style={{
+                                    width: '96px',
+                                    height: '96px',
+                                    borderRadius: '16px',
+                                    objectFit: 'cover',
+                                    border: '2px solid #FF4F00',
+                                }}
+                            />
                             {/* Status indicator */}
                             <div style={{
                                 position: 'absolute',
@@ -111,7 +139,7 @@ const GUI: React.FC = () => {
                                 <div style={{ fontSize: '11px', color: '#666', textTransform: 'uppercase' }}>Years Exp</div>
                             </div>
                             <div>
-                                <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#C5FF2B' }}>{content.experience.length}</div>
+                                <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#C5FF2B' }}>{uniqueCompanies}</div>
                                 <div style={{ fontSize: '11px', color: '#666', textTransform: 'uppercase' }}>Companies</div>
                             </div>
                         </div>
@@ -159,34 +187,77 @@ const GUI: React.FC = () => {
                             ))}
                         </div>
 
-                        {/* Terminal Mode Toggle */}
-                        <button
-                            onClick={toggleMode}
+
+                    </div>
+
+                    {/* CTF Platforms Badges */}
+                    <div style={{
+                        marginTop: '12px',
+                        background: 'linear-gradient(135deg, #1a1a1a 0%, #000 100%)',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        borderRadius: '12px',
+                        padding: '10px',
+                    }}>
+                        {/* TryHackMe */}
+                        <h3 style={{
+                            fontSize: '9px',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.1em',
+                            color: '#666',
+                            marginBottom: '4px',
+                        }}>
+                            TryHackMe
+                        </h3>
+                        <iframe
+                            src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=82328"
                             style={{
-                                marginTop: '24px',
+                                border: 'none',
                                 width: '100%',
-                                padding: '12px 16px',
-                                background: 'rgba(255, 255, 255, 0.05)',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
-                                borderRadius: '12px',
-                                color: 'white',
-                                fontFamily: 'monospace',
-                                fontSize: '12px',
-                                cursor: 'pointer',
-                                transition: 'all 0.3s',
+                                height: '145px',
+                                borderRadius: '6px',
                             }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.background = 'white';
-                                e.currentTarget.style.color = 'black';
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                                e.currentTarget.style.color = 'white';
+                            title="TryHackMe Badge"
+                        />
+
+                        {/* HackTheBox */}
+                        <h3 style={{
+                            fontSize: '9px',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.1em',
+                            color: '#666',
+                            marginTop: '2px',
+                            marginBottom: '4px',
+                        }}>
+                            HackTheBox
+                        </h3>
+                        <a
+                            href="https://app.hackthebox.com/users/52212"
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                                display: 'block',
+                                background: 'linear-gradient(135deg, #141d2b 0%, #0a1628 100%)',
+                                borderRadius: '8px',
+                                padding: '12px',
+                                textDecoration: 'none',
+                                border: '1px solid #1a2332',
                             }}
                         >
-                            <span style={{ marginRight: '8px' }}>▸</span>
-                            TERMINAL MODE
-                        </button>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                <img
+                                    src="https://www.hackthebox.com/badge/image/52212"
+                                    alt="HackTheBox Badge"
+                                    style={{
+                                        height: '48px',
+                                        borderRadius: '4px',
+                                    }}
+                                />
+                                <div>
+                                    <div style={{ color: '#9fef00', fontSize: '14px', fontWeight: '600' }}>C0D3R007</div>
+                                    <div style={{ color: '#a4b1cd', fontSize: '11px' }}>hackthebox.com</div>
+                                </div>
+                            </div>
+                        </a>
                     </div>
                 </aside>
 

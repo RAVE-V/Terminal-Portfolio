@@ -77,22 +77,22 @@ export const content = {
     ],
     projects: [
         {
-            name: "Intrusion Detection System (IDS)",
-            description: "Network traffic monitoring system built with Python",
-            link: "https://github.com/RAVE-V",
-            tags: ["Python", "Network Security", "Monitoring"]
+            name: "Tenable Report Generator",
+            description: "CLI tool for generating comprehensive HTML vulnerability reports from Tenable.sc/Nessus data with filtering, device classification, and quick-wins detection",
+            link: "https://github.com/RAVE-V/Tenable-Report",
+            tags: ["Python", "Tenable", "Vulnerability Management", "CLI"]
         },
         {
-            name: "Encryption/Decryption Tool",
-            description: "Data protection program using encryption algorithms",
-            link: "https://github.com/RAVE-V",
-            tags: ["Python", "Cryptography", "Security"]
+            name: "FavFreakGO",
+            description: "Go port of FavFreak.py - Favicon hash reconnaissance tool for identifying web technologies and fingerprinting servers",
+            link: "https://github.com/RAVE-V/FavFreakGO",
+            tags: ["Go", "Reconnaissance", "Bug Bounty", "Security"]
         },
         {
-            name: "CTF Platform",
-            description: "Capture The Flag challenge organizer and platform",
-            link: "https://github.com/RAVE-V",
-            tags: ["Security", "CTF", "Education"]
+            name: "Terminal Portfolio",
+            description: "Interactive terminal-style portfolio website with command-line interface aesthetics",
+            link: "https://github.com/RAVE-V/Terminal-Portfolio",
+            tags: ["React", "TypeScript", "Portfolio", "Terminal"]
         }
     ],
     tools: [

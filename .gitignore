@@ -44,3 +44,21 @@ coverage
 *.tmp
 *.temp
 .cache
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Sensitive files
+.vercel
+*.pem
+*.key
+.agent/
+
+# Test files (local only)
+playwright.config.ts
+tests/
+.github/

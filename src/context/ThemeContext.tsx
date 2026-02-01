@@ -11,7 +11,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [mode, setMode] = useState<Mode>('terminal');
+    const [mode, setMode] = useState<Mode>('gui');
 
     const toggleMode = () => {
         setMode((prev) => (prev === 'terminal' ? 'gui' : 'terminal'));
